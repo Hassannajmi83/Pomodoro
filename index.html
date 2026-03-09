@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="timer-card">
+      <div class="mode-switcher">
+        <button class="mode-btn active" data-mode="focus">Pomodoro</button>
+        <button class="mode-btn" data-mode="short">Short Break</button>
+        <button class="mode-btn" data-mode="long">Long Break</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="phase-row">
+        <div class="cycle-dots" id="cycleDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p class="phase-text">
+          Phase: <span id="phaseLabel">Focus</span> |
+          Completed Pomodoros: <span id="completedCount">0</span>
+        </p>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn primary" id="startPauseBtn" title="Start / Pause">▶</button>
+        <button class="icon-btn" id="skipBtn" title="Skip Phase">↻</button>
+        <button class="icon-btn" id="popoutBtn" title="Fullscreen">⤢</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="timerTab">Timer</button>
+        <button class="tab-btn" data-tab="customizeTab">Customize</button>
+      </div>
+
+      <div class="tab-content active" id="timerTab">
+        <h2>Timers</h2>
+
+        <div class="settings-grid">
+          <div class="setting-group">
+            <label for="focusMinutes">Pomodoro</label>
+            <input type="number" id="focusMinutes" min="1" max="120" />
+          </div>
+
+          <div class="setting-group">
+            <label for="shortMinutes">Short Break</label>
+            <input type="number" id="shortMinutes" min="1" max="60" />
+          </div>
+
+          <div class="setting-group">
+            <label for="longMinutes">Long Break</label>
+            <input type="number" id="longMinutes" min="1" max="120" />
+          </div>
+        </div>
+
+        <div class="setting-group wide">
+          <label for="longBreakAfter">Pomodoros Before Long Break</label>
+          <input type="number" id="longBreakAfter" min="1" max="12" />
+        </div>
+      </div>
+
+      <div class="tab-content" id="customizeTab">
+        <h2>Customize</h2>
+
+        <div class="setting-group wide">
+          <label for="bgStyle">Background Theme</label>
+          <select id="bgStyle">
+            <option value="sunset">Sunset</option>
+            <option value="midnight">Midnight</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+
+        <div class="setting-group wide">
+          <label for="alarmToggle">Alarm Sound</label>
+          <select id="alarmToggle">
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="action-btn cancel" id="cancelSettings">Cancel</button>
+        <button class="action-btn reset" id="resetDefaults">Reset</button>
+        <button class="action-btn save" id="saveSettings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
